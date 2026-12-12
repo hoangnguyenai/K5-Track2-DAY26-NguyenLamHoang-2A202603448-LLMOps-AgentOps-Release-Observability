@@ -26,6 +26,8 @@ Digest v1 là `sha256:417e8368e80dc27a`. Digest lấy bốn trường chi phối
 
 Baseline chấm đủ 20/20 ticket. Score là **71,6667%**, `category` **100%**, `priority` **45%**, `escalate` **70%**, JSON hợp lệ **100%**, lỗi tool **0%**, p95 **1.070,8 ms**, chi phí trung bình **0,000063 USD/ticket**. Bộ lọc Langfuse theo version `v1-417e8368` và run `eval-main-0a03dd1d` trả về đúng 20 trace. [Report v1](../../submission/reports/eval-v1-417e8368.json) · [Kết quả lọc Langfuse](../../submission/evidence/cp2-langfuse-baseline.txt).
 
+Ảnh giao diện cho thấy các quan sát v1 cùng một số trace ADK do bộ lọc dùng điều kiện loại trừ. Log API ở trên xác nhận riêng 20 trace của run baseline bằng cả version và run ID. [Ảnh bộ lọc Version](../../submission/evidence/cp2-langfuse-filter-v1.png).
+
 Hai lỗi ở trường yếu nhất `priority`:
 
 | Ticket | Gold | v1 | Trace |
@@ -75,7 +77,7 @@ Múi giờ trong bảng là GMT+7 ngày 12/12/2026. Mốc sinh hotfix có thứ 
 
 **Nguyên nhân gốc và tác động.** `diff` xác nhận trường pinned duy nhất thay đổi là `model`, từ `logix-mini` sang `logix-pro`. Trace cùng ticket cho thấy generation chuyển model và chi phí, độ trễ mô phỏng đều tăng. Với T002, output priority vẫn đúng P2 trong cả hai bản nhưng latency tăng từ 1.029,2 lên 1.864,6 ms và chi phí từ 0,00007260 lên 0,00121000 USD. T016 có cùng mức chênh chi phí và latency tăng từ 1.095,1 lên 1.930,5 ms. Score tổng tăng 5 điểm phần trăm lên 88,3333%, song p95 tăng từ 1.092,0 lên 1.922,2 ms (1,7603×, trần 1,30×) và chi phí mỗi ticket tăng từ 0,000071 lên 0,001183 USD (16,6620×, trần 2,00×). [Diff](../../submission/evidence/cp5-diff.txt) · [Gate FAIL](../../submission/reports/rel-8641023df6-gate.json) · [Trace đối chiếu](../../submission/evidence/cp5-langfuse-hotfix.txt).
 
-- T002, candidate `cand-cfdfe178`. `4765107def7eb7f7c3752d34320a4770`.
+- T002, candidate `cand-cfdfe178`. `4765107def7eb7f7c3752d34320a4770`. [Ảnh model, digest và độ trễ mô phỏng](../../submission/evidence/cp5-trace-hotfix-t002.png).
 - T016, candidate `cand-cfdfe178`. `5f451fcb2d523e78b8ddba061cac1627`. [Ảnh model và chi phí](../../submission/evidence/cp5-trace-hotfix-t016.png).
 - T002, production sau override `v3-cfdfe178`. `32585baf865b56e62d3eb21c7c8f3742`.
 
@@ -97,7 +99,7 @@ Check FAIL được ghi từ CI cục bộ. Hotfix được giữ trong repo đ�
 
 - Lần chạy baseline ban đầu diễn ra trước khi cài xong Langfuse. Đã chạy lại bằng CLI sau khi cài xong, rồi xác minh 20 trace theo version. Registry v1 vẫn có `langfuse_version=null` từ lúc khởi tạo cục bộ, còn v2 và v3 có prompt version mirror.
 - API trace cũ trả HTTP 410 khi đối chiếu. Bằng chứng được đọc lại bằng Observations API v2 và Scores API v3. [Tài liệu chuyển đổi API](https://langfuse.com/faq/all/deprecated-api-migration).
-- Đã xác thực Langfuse và chấm cả bốn ví dụ ADK. Bằng chứng trong repo gồm mã trace, bản trích xuất API và ảnh dashboard. Còn thiếu ảnh danh sách lọc version v1, ảnh trace hotfix T002 và hai check GitHub Actions. Metadata ví dụ 2 và độ trễ mô phỏng của hotfix có trong bản trích xuất API.
+- Đã xác thực Langfuse và chấm cả bốn ví dụ ADK. Bằng chứng trong repo gồm mã trace, bản trích xuất API và ảnh dashboard. Metadata ví dụ 2 có trong bản trích xuất API. Còn thiếu ảnh hai check GitHub Actions.
 
 ## 9. Tự đánh giá
 
