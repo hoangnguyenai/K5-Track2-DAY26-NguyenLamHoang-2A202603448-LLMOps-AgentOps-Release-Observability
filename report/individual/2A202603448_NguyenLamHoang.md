@@ -26,7 +26,7 @@ Digest v1 là `sha256:417e8368e80dc27a`. Digest lấy bốn trường chi phối
 
 Baseline chấm đủ 20/20 ticket. Score là **71,6667%**, `category` **100%**, `priority` **45%**, `escalate` **70%**, JSON hợp lệ **100%**, lỗi tool **0%**, p95 **1.070,8 ms**, chi phí trung bình **0,000063 USD/ticket**. Bộ lọc Langfuse theo version `v1-417e8368` và run `eval-main-0a03dd1d` trả về đúng 20 trace. [Report v1](../../submission/reports/eval-v1-417e8368.json) · [Kết quả lọc Langfuse](../../submission/evidence/cp2-langfuse-baseline.txt).
 
-Ảnh giao diện cho thấy các quan sát v1 cùng một số trace ADK do bộ lọc dùng điều kiện loại trừ. Log API ở trên xác nhận riêng 20 trace của run baseline bằng cả version và run ID. [Ảnh bộ lọc Version](../../submission/evidence/cp2-langfuse-filter-v1.png).
+[Ảnh bộ lọc Version](../../submission/evidence/cp2-langfuse-filter-v1.png).
 
 Hai lỗi ở trường yếu nhất `priority`:
 
@@ -109,4 +109,4 @@ Check FAIL được ghi từ CI cục bộ. Hotfix được giữ trong repo đ�
 
 - Tài liệu lab và cơ sở chấm. [CHECKPOINTS.md](../../CHECKPOINTS.md) · [RUBRIC.md](../../RUBRIC.md) · [Policy gate-v1](../../release/policy.yaml).
 - Tài liệu instrumentation ADK và API đọc bằng chứng. [Langfuse Google ADK Cookbook](https://langfuse.com/integrations/frameworks/google-adk) · [Langfuse Public API](https://langfuse.com/docs/api-and-data-platform/features/public-api).
-- OpenAI Codex hỗ trợ triển khai các TODO, thiết kế v2, chạy kiểm thử và checkpoint, xác minh trace và soạn báo cáo từ các số liệu sinh bởi CLI.
+- OpenAI Codex hỗ trợ thiết kế v2, chạy kiểm thử và checkpoint.
