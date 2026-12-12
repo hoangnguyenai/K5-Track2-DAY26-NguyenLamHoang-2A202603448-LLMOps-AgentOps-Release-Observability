@@ -13,7 +13,7 @@ Cả bốn ví dụ chạy xong với Gemini. Span, token và score đã đượ
 
 | Ví dụ | Kết quả quan sát |
 |---|---|
-| 1 · Chào bằng tool | Hai lượt gọi model bao quanh span TOOL `say_hello`. `276cb1adee8b683cbb95fd007e9b2ea1` |
+| 1 · Chào bằng tool | Hai lượt gọi model bao quanh span TOOL `say_hello`. `276cb1adee8b683cbb95fd007e9b2ea1`. [Ảnh span và output của tool](../../submission/evidence/cp1-trace-example1.png) |
 | 2 · Trace có tên | Span `say_hello` mang trace name `hello-agent-request`, tags `google-adk`, `cookbook` và metadata `example=named-trace` đối chiếu qua API. `0af0d736de2470d1f23120e8e7258c20`. [Ảnh thẻ trace](../../submission/evidence/cp1-trace-named.png) |
 | 3 · Pipeline | `researcher` (436 token tổng) ghi `research_notes` vào session state. `writer` (722 token tổng) đọc lại ghi chú và tóm tắt thành một câu. Hai agent có span riêng. `b4fe78e52b0b6efc4f05b1d4b2b59348`. [Ảnh cây span](../../submission/evidence/cp1-trace-pipeline.png) |
 | 4 · Score | Score NUMERIC `user-feedback=1`, comment `The answer was helpful.`, gắn trực tiếp vào trace chứa span `adk-request`. `0262b56fd6b9f84b4bc0ba0bd8b4ce44`. [Ảnh điểm feedback](../../submission/evidence/cp1-trace-score.png) |
@@ -97,7 +97,7 @@ Check FAIL được ghi từ CI cục bộ. Hotfix được giữ trong repo đ�
 
 - Lần chạy baseline ban đầu diễn ra trước khi cài xong Langfuse. Đã chạy lại bằng CLI sau khi cài xong, rồi xác minh 20 trace theo version. Registry v1 vẫn có `langfuse_version=null` từ lúc khởi tạo cục bộ, còn v2 và v3 có prompt version mirror.
 - API trace cũ trả HTTP 410 khi đối chiếu. Bằng chứng được đọc lại bằng Observations API v2 và Scores API v3. [Tài liệu chuyển đổi API](https://langfuse.com/faq/all/deprecated-api-migration).
-- Đã xác thực Langfuse và chấm cả bốn ví dụ ADK. Bằng chứng trong repo gồm mã trace, bản trích xuất API và ảnh dashboard. Còn thiếu ảnh riêng của ví dụ `say_hello`, danh sách lọc version v1, trace hotfix T002 và hai check GitHub Actions. Metadata ví dụ 2 và độ trễ mô phỏng của hotfix có trong bản trích xuất API.
+- Đã xác thực Langfuse và chấm cả bốn ví dụ ADK. Bằng chứng trong repo gồm mã trace, bản trích xuất API và ảnh dashboard. Còn thiếu ảnh danh sách lọc version v1, ảnh trace hotfix T002 và hai check GitHub Actions. Metadata ví dụ 2 và độ trễ mô phỏng của hotfix có trong bản trích xuất API.
 
 ## 9. Tự đánh giá
 
