@@ -1,0 +1,13 @@
+Verified against Langfuse Cloud Observations API v2.
+
+T002 | eval-v1-417e8368.json | triage:eval-main | v1-417e8368
+Trace ID: 5443f2d5cada7455d27f3ba6e4438116
+Generation model: logix-mini; simulated latency: 1007.6 ms; cost: USD 0.00006450
+Tokens: {'input': 178, 'output': 63, 'total': 241}; spans: ['lookup_order', 'triage']
+Output: {"category": "sai_dia_chi", "priority": "P3", "escalate": false, "summary": "[sai_dia_chi/P3] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}
+
+T002 | rel-88067ad540-candidate.json | triage:candidate | cand-1936b3ca
+Trace ID: 49a4551f17d6634054edd6037bfd9dd9
+Generation model: logix-mini; simulated latency: 1029.2 ms; cost: USD 0.00007260
+Tokens: {'input': 232, 'output': 63, 'total': 295}; spans: ['lookup_order', 'triage']
+Output: {"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summary": "[sai_dia_chi/P2] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}

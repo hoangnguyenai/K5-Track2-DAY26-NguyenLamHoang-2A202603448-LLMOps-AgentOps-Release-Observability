@@ -1,0 +1,14 @@
+Verified against Langfuse Cloud Observations API v2.
+Version filter: v1-417e8368; session: eval-main-0a03dd1d; verified traces: 20
+
+T002 | eval-v1-417e8368.json | triage:eval-main | v1-417e8368
+Trace ID: 5443f2d5cada7455d27f3ba6e4438116
+Generation model: logix-mini; simulated latency: 1007.6 ms; cost: USD 0.00006450
+Tokens: {'input': 178, 'output': 63, 'total': 241}; spans: ['lookup_order', 'triage']
+Output: {"category": "sai_dia_chi", "priority": "P3", "escalate": false, "summary": "[sai_dia_chi/P3] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}
+
+T021 | eval-v1-417e8368.json | triage:eval-main | v1-417e8368
+Trace ID: d7790946e01743b55864c8b58d6e16d7
+Generation model: logix-mini; simulated latency: 809.1 ms; cost: USD 0.00006435
+Tokens: {'input': 185, 'output': 61, 'total': 246}; spans: ['triage']
+Output: {"category": "hang_hong", "priority": "P3", "escalate": true, "summary": "[hang_hong/P3] Nhận tủ lạnh mini sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị đơn kh"}

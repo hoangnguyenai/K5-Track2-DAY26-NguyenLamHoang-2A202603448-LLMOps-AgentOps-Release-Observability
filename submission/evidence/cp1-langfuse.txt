@@ -1,0 +1,33 @@
+Verified against Langfuse Cloud Observations API v2 and Scores API v3.
+
+Example 1 | 276cb1adee8b683cbb95fd007e9b2ea1
+  CHAIN | invocation [hello_app] | feae81c95c8d15ad | parent -
+  AGENT | agent_run [hello_agent] | 8a1be1f44dbb6e1e | parent feae81c95c8d15ad
+  GENERATION | call_llm | 81cc0e7f0f8f9cfb | parent 8a1be1f44dbb6e1e | tokens {'input': 42, 'output': 10, 'total': 156, 'output_reasoning_tokens': 104}
+  TOOL | say_hello | 4f69cd011693d009 | parent 8a1be1f44dbb6e1e
+  GENERATION | call_llm | 8633043d77c67824 | parent 8a1be1f44dbb6e1e | tokens {'input': 173, 'output': 4, 'total': 218, 'output_reasoning_tokens': 41}
+
+Example 2 | 0af0d736de2470d1f23120e8e7258c20
+Trace name: hello-agent-request; tags: ['google-adk', 'cookbook']; example: named-trace
+  CHAIN | invocation [hello_app] | 46dce5632ad835c1 | parent -
+  AGENT | agent_run [hello_agent] | 4c9ff07eb9691d1c | parent 46dce5632ad835c1
+  GENERATION | call_llm | 956d2e401c36703b | parent 4c9ff07eb9691d1c | tokens {'input': 42, 'output': 10, 'total': 130, 'output_reasoning_tokens': 78}
+  TOOL | say_hello | 347ba053294b3504 | parent 4c9ff07eb9691d1c
+  GENERATION | call_llm | 03ceb2f5a8a7f73f | parent 4c9ff07eb9691d1c | tokens {'input': 147, 'output': 4, 'total': 208, 'output_reasoning_tokens': 57}
+
+Example 3 | b4fe78e52b0b6efc4f05b1d4b2b59348
+  CHAIN | invoke_workflow research_pipeline | c04924df018699d9 | parent 0f1ffe281d84a813
+  CHAIN | invocation [hello_app] | 0f1ffe281d84a813 | parent -
+  AGENT | agent_run [researcher] | c2f7dcd529a234fa | parent c04924df018699d9
+  GENERATION | call_llm | c5e635cd1780bbb4 | parent c2f7dcd529a234fa | tokens {'input': 20, 'output': 51, 'total': 436, 'output_reasoning_tokens': 365}
+  GENERATION | call_llm | af5aa062bae552fd | parent 7eb089f3ea50daf6 | tokens {'input': 115, 'output': 42, 'total': 722, 'output_reasoning_tokens': 565}
+  AGENT | agent_run [writer] | 7eb089f3ea50daf6 | parent c04924df018699d9
+
+Example 4 | 0262b56fd6b9f84b4bc0ba0bd8b4ce44
+Score: user-feedback = 1 (NUMERIC); The answer was helpful.
+  CHAIN | invocation [hello_app] | ce15ea1b3baca438 | parent 694d764e46cd38d0
+  SPAN | adk-request | 694d764e46cd38d0 | parent d855bfef7300788e
+  AGENT | agent_run [hello_agent] | 19ad9a068b149c03 | parent ce15ea1b3baca438
+  GENERATION | call_llm | 51ba2a039ec86add | parent 19ad9a068b149c03 | tokens {'input': 42, 'output': 10, 'total': 129, 'output_reasoning_tokens': 77}
+  TOOL | say_hello | 050bab6e1c3556e2 | parent 19ad9a068b149c03
+  GENERATION | call_llm | 0428b9d860e3a29a | parent 19ad9a068b149c03 | tokens {'input': 146, 'output': 4, 'total': 175, 'output_reasoning_tokens': 25}
