@@ -1,0 +1,37 @@
+Verified against Langfuse Cloud Observations API v2.
+
+T002 | rel-8641023df6-baseline.json | triage:baseline | v2-1936b3ca
+Trace ID: 9cc285ed4915a1f0f3686834198c6956
+Generation model: logix-mini; simulated latency: 1029.2 ms; cost: USD 0.00007260
+Tokens: {'input': 232, 'output': 63, 'total': 295}; spans: ['triage', 'lookup_order']
+Output: {"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summary": "[sai_dia_chi/P2] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}
+
+T002 | rel-8641023df6-candidate.json | triage:candidate | cand-cfdfe178
+Trace ID: 4765107def7eb7f7c3752d34320a4770
+Generation model: logix-pro; simulated latency: 1864.6 ms; cost: USD 0.00121000
+Tokens: {'input': 232, 'output': 63, 'total': 295}; spans: ['triage', 'lookup_order']
+Output: {"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summary": "[sai_dia_chi/P2] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}
+
+T016 | rel-8641023df6-baseline.json | triage:baseline | v2-1936b3ca
+Trace ID: e10eca0188292f085e573a40e8097c29
+Generation model: logix-mini; simulated latency: 1095.1 ms; cost: USD 0.00007260
+Tokens: {'input': 232, 'output': 63, 'total': 295}; spans: ['lookup_order', 'triage']
+Output: {"category": "sai_dia_chi", "priority": "P2", "escalate": true, "summary": "[sai_dia_chi/P2] Đơn LX304038 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}
+
+T016 | rel-8641023df6-candidate.json | triage:candidate | cand-cfdfe178
+Trace ID: 5f451fcb2d523e78b8ddba061cac1627
+Generation model: logix-pro; simulated latency: 1930.5 ms; cost: USD 0.00121000
+Tokens: {'input': 232, 'output': 63, 'total': 295}; spans: ['triage', 'lookup_order']
+Output: {"category": "sai_dia_chi", "priority": "P2", "escalate": true, "summary": "[sai_dia_chi/P2] Đơn LX304038 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}
+
+T002 | eval-v3-hotfix-production.json | triage:eval-main | v3-cfdfe178
+Trace ID: 32585baf865b56e62d3eb21c7c8f3742
+Generation model: logix-pro; simulated latency: 1864.6 ms; cost: USD 0.00121000
+Tokens: {'input': 232, 'output': 63, 'total': 295}; spans: ['lookup_order', 'triage']
+Output: {"category": "sai_dia_chi", "priority": "P2", "escalate": false, "summary": "[sai_dia_chi/P2] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}
+
+T016 | eval-v3-hotfix-production.json | triage:eval-main | v3-cfdfe178
+Trace ID: 52554699155ec94dd786285eca6183f7
+Generation model: logix-pro; simulated latency: 1930.5 ms; cost: USD 0.00121000
+Tokens: {'input': 232, 'output': 63, 'total': 295}; spans: ['lookup_order', 'triage']
+Output: {"category": "sai_dia_chi", "priority": "P2", "escalate": true, "summary": "[sai_dia_chi/P2] Đơn LX304038 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "}

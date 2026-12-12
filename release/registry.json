@@ -18,6 +18,15 @@
       "commit_message": "Define explicit P1, P2, and P3 triage rules",
       "created_at": "2026-12-12T12:09:09+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 3,
+      "digest": "sha256:cfdfe178570b007b",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-pro",
+      "commit_message": "Nâng model để tăng chất lượng phân loại",
+      "created_at": "2026-12-12T12:10:32+00:00",
+      "langfuse_version": 2
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T12:09:17+00:00",
       "reason": "rel-88067ad540: gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T12:10:41+00:00",
+      "reason": "rel-7a49b16c34: emergency-promotion-v1: Simulate emergency approval to verify latency and cost impact before rollback (INC-26448)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T12:10:48+00:00",
+      "reason": "rollback: Restore v2 after observing latency and cost regression in v3 (INC-26448)"
     }
   ]
 }

@@ -1,0 +1,3 @@
+python src/run.py rollback --to-version 2 --reason "Restore v2 after observing latency and cost regression in v3" --ticket INC-26448
+Đã rollback: production -> v2 (release rel-d7b91c4845)
+Wall time (CLI, seconds): 3.040

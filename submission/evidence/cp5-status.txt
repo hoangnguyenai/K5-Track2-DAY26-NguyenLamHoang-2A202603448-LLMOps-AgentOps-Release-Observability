@@ -1,0 +1,11 @@
+production -> v2 sha256:1936b3ca86c118bb (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:1936b3ca86c118bb logix-mini release/bundles/v2.yaml | Define explicit P1, P2, and P3 triage rules <- production
+  v3 sha256:cfdfe178570b007b logix-pro  release/bundles/v3-hotfix.yaml | Nâng model để tăng chất lượng phân loại
+
+Audit gần nhất:
+  2026-12-12T12:09:09+00:00 rel-4b01b55428 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T12:09:17+00:00 rel-88067ad540 PASS         promoted           v2 -> production v2
+  2026-12-12T12:10:33+00:00 rel-8641023df6 FAIL         blocked            v3 -> production v2
+  2026-12-12T12:10:41+00:00 rel-7a49b16c34 FAIL         override-promoted  v3 -> production v3
+  2026-12-12T12:10:49+00:00 rel-d7b91c4845 ROLLBACK     rolled-back        v2 -> production v2
